@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick — Firefly Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark">✦</div>
+      <div>
+        <h1>EMBERWICK</h1>
+        <p>Firefly Maze · find the golden gate</p>
+      </div>
+    </div>
+    <div id="run-stats">
+      <div class="stat"><span class="stat-label">TIME</span><strong id="stat-time">00:00</strong></div>
+      <div class="stat"><span class="stat-label">STEPS</span><strong id="stat-steps">0</strong></div>
+      <div class="stat"><span class="stat-label">SCORE</span><strong id="stat-score">0</strong></div>
+      <div class="stat accent"><span class="stat-label">LEVEL</span><strong id="stat-level">1</strong></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="maze-panel">
+      <canvas id="maze-canvas" width="880" height="580"></canvas>
+      <div id="toast" class="hidden"></div>
+      <div id="overlay" class="hidden">
+        <div id="overlay-card">
+          <h2 id="overlay-title">Emberwick</h2>
+          <div id="overlay-body"></div>
+          <button id="overlay-button" type="button">Start exploring</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <div class="side-card" id="map-card">
+        <div class="side-head"><span>MAP — fills as you explore</span><strong id="map-percent">0%</strong></div>
+        <canvas id="minimap-canvas" width="300" height="252"></canvas>
+        <div id="map-legend">
+          <span><i class="dot player-dot"></i>You</span>
+          <span><i class="dot exit-dot"></i>Golden gate</span>
+          <span><i class="dot key-dot"></i>Key</span>
+          <span><i class="dot trail-dot"></i>Trail</span>
+        </div>
+      </div>
+
+      <div class="side-card" id="satchel-card">
+        <div class="side-head"><span>SATCHEL</span><strong id="level-name">Hedge Gate</strong></div>
+        <div id="satchel">
+          <div class="tool"><span class="tool-icon key-icon">⚷</span><div><strong id="tool-keys">0</strong><small>brass keys</small></div></div>
+          <div class="tool"><span class="tool-icon ember-icon">◆</span><div><strong id="tool-embers">1</strong><small>ember breaks</small></div></div>
+          <div class="tool"><span class="tool-icon gem-icon">✦</span><div><strong id="tool-gems">0/5</strong><small>moon gems</small></div></div>
+          <div class="tool"><span class="tool-icon hint-icon">?</span><div><strong id="tool-hints">2</strong><small>firefly hints</small></div></div>
+        </div>
+        <p id="objective">Reach the golden gate. Dead ends cost +3s.</p>
+      </div>
+
+    </aside>
+  </main>
+
+  <section id="controls-bar">
+    <div id="controls-text">
+      <strong>CONTROLS</strong> <span id="par-time">par 0:45</span> ·
+      <kbd>←↑↓→</kbd>/<kbd>WASD</kbd> move · <kbd>Click</kbd> corridor to walk there ·
+      <kbd>Space</kbd> burn hedge ◆ · <kbd>H</kbd> hint (+5s) · <kbd>P</kbd> pause · <kbd>R</kbd> restart
+    </div>
+    <div id="buttons">
+      <button id="btn-hint" type="button">✦ Hint</button>
+      <button id="btn-break" type="button">◆ Burn hedge</button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+    </div>
+  </section>
+  <footer id="footline">Every wrong turn leaves a breadcrumb — and costs you. Keys open gates, embers burn shortcuts, portals move you sideways.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
